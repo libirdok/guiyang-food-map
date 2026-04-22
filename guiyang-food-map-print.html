@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>贵阳美食地图 - 高清打印版</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=Noto+Serif+SC:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            background: #f5f5f0;
+            color: #2c2c2c;
+            width: 2400px;
+            min-height: 3400px;
+            padding: 60px;
+        }
+
+        .poster {
+            max-width: 2280px;
+            margin: 0 auto;
+            background: linear-gradient(180deg, #fff 0%, #faf8f5 100%);
+            border-radius: 20px;
+            box-shadow: 0 20px 80px rgba(0,0,0,0.15);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #c0392b 0%, #e74c3c 40%, #f39c12 100%);
+            padding: 80px 100px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .header::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: 10%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(255,255,255,0.08) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .header h1 {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 80px;
+            font-weight: 900;
+            color: #fff;
+            margin-bottom: 20px;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.2);
+            letter-spacing: 8px;
+        }
+
+        .header .subtitle {
+            font-size: 32px;
+            font-weight: 300;
+            color: rgba(255,255,255,0.95);
+            letter-spacing: 4px;
+        }
+
+        .header .year {
+            position: absolute;
+            right: 100px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 120px;
+            font-weight: 900;
+            color: rgba(255,255,255,0.15);
+            letter-spacing: -5px;
+        }
+
+        .intro-section {
+            padding: 60px 100px;
+            background: #fff;
+            border-bottom: 3px solid #f0f0f0;
+        }
+
+        .intro-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+        }
+
+        .intro-card {
+            padding: 30px;
+            background: linear-gradient(135deg, #faf8f5 0%, #fff 100%);
+            border-radius: 16px;
+            border: 2px solid #f0f0f0;
+        }
+
+        .intro-card h3 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #e74c3c;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .intro-card p {
+            font-size: 18px;
+            line-height: 1.8;
+            color: #555;
+        }
+
+        .legend-section {
+            padding: 40px 100px;
+            background: #2c2c2c;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 24px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 30px;
+            color: #fff;
+            font-size: 18px;
+        }
+
+        .legend-dot {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: 3px solid #fff;
+        }
+
+        .map-area {
+            padding: 60px 100px;
+            background: #fff;
+        }
+
+        .map-title {
+            font-size: 36px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 40px;
+            color: #2c2c2c;
+        }
+
+        .map-container {
+            width: 100%;
+            height: 1200px;
+            background: linear-gradient(135deg, #e8f4f8 0%, #f5f5f0 100%);
+            border-radius: 16px;
+            border: 3px solid #ddd;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .map-grid {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                linear-gradient(rgba(0,0,0,0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0,0,0,0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+
+        .map-river {
+            position: absolute;
+            top: 40%;
+            left: 0;
+            right: 0;
+            height: 80px;
+            background: linear-gradient(180deg, rgba(52,152,219,0.2) 0%, rgba(52,152,219,0.1) 100%);
+            transform: rotate(-5deg);
+        }
+
+        .map-river::before {
+            content: '南明河';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 24px;
+            color: rgba(52,152,219,0.5);
+            font-weight: 300;
+            letter-spacing: 20px;
+        }
+
+        .map-pin {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            border-radius: 50% 50% 50% 0;
+            transform: rotate(-45deg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            border: 3px solid #fff;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .map-pin:hover {
+            transform: rotate(-45deg) scale(1.2);
+        }
+
+        .map-pin span {
+            transform: rotate(45deg);
+            font-size: 18px;
+        }
+
+        .map-pin .label {
+            position: absolute;
+            bottom: -30px;
+            left: 50%;
+            transform: translateX(-50%) rotate(45deg);
+            white-space: nowrap;
+            font-size: 12px;
+            font-weight: 700;
+            color: #333;
+            background: rgba(255,255,255,0.9);
+            padding: 2px 8px;
+            border-radius: 4px;
+        }
+
+        .districts {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            pointer-events: none;
+        }
+
+        .district-label {
+            position: absolute;
+            font-size: 20px;
+            font-weight: 300;
+            color: rgba(0,0,0,0.15);
+            letter-spacing: 5px;
+        }
+
+        .food-list-section {
+            padding: 60px 100px;
+            background: linear-gradient(180deg, #faf8f5 0%, #fff 100%);
+        }
+
+        .section-title {
+            font-size: 40px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 50px;
+            color: #2c2c2c;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, #e74c3c, #f39c12);
+            margin: 15px auto 0;
+            border-radius: 2px;
+        }
+
+        .food-category {
+            margin-bottom: 50px;
+        }
+
+        .category-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .category-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: #fff;
+        }
+
+        .category-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: #2c2c2c;
+        }
+
+        .food-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .food-card {
+            background: #fff;
+            border-radius: 12px;
+            padding: 25px;
+            border: 2px solid #f0f0f0;
+            transition: all 0.3s ease;
+        }
+
+        .food-card:hover {
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transform: translateY(-5px);
+        }
+
+        .food-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 12px;
+        }
+
+        .food-name {
+            font-size: 22px;
+            font-weight: 700;
+            color: #2c2c2c;
+        }
+
+        .food-price {
+            font-size: 18px;
+            font-weight: 700;
+            color: #f39c12;
+            white-space: nowrap;
+        }
+
+        .food-address {
+            font-size: 16px;
+            color: #888;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .food-dishes {
+            font-size: 16px;
+            color: #555;
+            margin-bottom: 12px;
+        }
+
+        .food-dishes strong {
+            color: #e74c3c;
+        }
+
+        .food-desc {
+            font-size: 15px;
+            color: #666;
+            line-height: 1.6;
+            background: #faf8f5;
+            padding: 12px;
+            border-radius: 8px;
+        }
+
+        .footer {
+            background: #2c2c2c;
+            padding: 40px 100px;
+            text-align: center;
+            color: rgba(255,255,255,0.7);
+        }
+
+        .footer p {
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+
+        @media print {
+            body {
+                width: 100%;
+                padding: 0;
+            }
+            .poster {
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="poster">
+        <div class="header">
+            <div class="header-content">
+                <h1>贵阳美食地图</h1>
+                <p class="subtitle">探索黔味之都 · 品味地道贵阳</p>
+            </div>
+            <div class="year">2026</div>
+        </div>
+
+        <div class="intro-section">
+            <div class="intro-grid">
+                <div class="intro-card">
+                    <h3>🌶️ 酸辣之魂</h3>
+                    <p>贵阳地处云贵高原，气候湿润，当地人喜食酸辣以驱湿开胃。酸汤鱼是苗族、侗族的传统美食，以野生番茄发酵的酸汤为底，酸辣鲜香。</p>
+                </div>
+                <div class="intro-card">
+                    <h3>🥬 小吃天堂</h3>
+                    <p>丝娃娃、肠旺面、花溪牛肉粉等都是当地人早餐和夜宵的首选。薄饼包裹蔬菜丝，蘸上特制酸辣蘸水，清爽可口。</p>
+                </div>
+                <div class="intro-card">
+                    <h3>🔥 烟火人间</h3>
+                    <p>青云路、二七路等美食街每到夜晚便人声鼎沸。烤豆腐、恋爱豆腐果等烧烤小吃香气四溢，展现贵阳人的热情豪爽。</p>
+                </div>
+                <div class="intro-card">
+                    <h3>📜 百年传承</h3>
+                    <p>许多贵阳美食都有着上百年的历史，老字号店铺坚守传统工艺，用匠心精神守护着贵阳的味觉记忆。</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="legend-section">
+            <div class="legend-item">
+                <div class="legend-dot" style="background: #e74c3c;"></div>
+                <span>酸汤鱼</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-dot" style="background: #2ecc71;"></div>
+                <span>丝娃娃</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-dot" style="background: #f39c12;"></div>
+                <span>肠旺面</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-dot" style="background: #9b59b6;"></div>
+                <span>花溪牛肉粉</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-dot" style="background: #1abc9c;"></div>
+                <span>特色小吃</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-dot" style="background: #e67e22;"></div>
+                <span>烧烤烙锅</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-dot" style="background: #34495e;"></div>
+                <span>其他美食</span>
+            </div>
+        </div>
+
+        <div class="map-area">
+            <h2 class="map-title">📍 美食分布地图</h2>
+            <div class="map-container">
+                <div class="map-grid"></div>
+                <div class="map-river"></div>
+                
+                <div class="districts">
+                    <div class="district-label" style="top: 15%; left: 20%;">云岩区</div>
+                    <div class="district-label" style="top: 55%; left: 35%;">南明区</div>
+                    <div class="district-label" style="top: 75%; left: 15%;">花溪区</div>
+                    <div class="district-label" style="top: 20%; right: 20%;">观山湖区</div>
+                </div>
+
+                <!-- 酸汤鱼 - 红色 -->
+                <div class="map-pin" style="background: #e74c3c; top: 25%; left: 45%;">
+                    <span>🐟</span>
+                    <div class="label">老凯里酸汤鱼</div>
+                </div>
+                <div class="map-pin" style="background: #e74c3c; top: 20%; left: 35%;">
+                    <span>🐟</span>
+                    <div class="label">亮欢寨酸汤鱼</div>
+                </div>
+                <div class="map-pin" style="background: #e74c3c; top: 50%; left: 55%;">
+                    <span>🐟</span>
+                    <div class="label">苗岭酸汤鱼</div>
+                </div>
+
+                <!-- 丝娃娃 - 绿色 -->
+                <div class="map-pin" style="background: #2ecc71; top: 40%; left: 42%;">
+                    <span>🥬</span>
+                    <div class="label">丝恋红汤丝娃娃</div>
+                </div>
+                <div class="map-pin" style="background: #2ecc71; top: 22%; left: 48%;">
+                    <span>🥬</span>
+                    <div class="label">杨姨妈丝娃娃</div>
+                </div>
+                <div class="map-pin" style="background: #2ecc71; top: 48%; left: 50%;">
+                    <span>🥬</span>
+                    <div class="label">丝恋·黔菜馆</div>
+                </div>
+                <div class="map-pin" style="background: #2ecc71; top: 38%; left: 52%;">
+                    <span>🥬</span>
+                    <div class="label">丝娃娃文化街</div>
+                </div>
+
+                <!-- 肠旺面 - 黄色 -->
+                <div class="map-pin" style="background: #f39c12; top: 35%; left: 40%;">
+                    <span>🍜</span>
+                    <div class="label">南门口肠旺面</div>
+                </div>
+                <div class="map-pin" style="background: #f39c12; top: 18%; left: 38%;">
+                    <span>🍜</span>
+                    <div class="label">蒋家肠旺面</div>
+                </div>
+                <div class="map-pin" style="background: #f39c12; top: 55%; left: 58%;">
+                    <span>🍜</span>
+                    <div class="label">汪记肠旺面</div>
+                </div>
+
+                <!-- 花溪牛肉粉 - 紫色 -->
+                <div class="map-pin" style="background: #9b59b6; top: 78%; left: 25%;">
+                    <span>🥩</span>
+                    <div class="label">花溪王记牛肉粉</div>
+                </div>
+                <div class="map-pin" style="background: #9b59b6; top: 75%; left: 30%;">
+                    <span>🥩</span>
+                    <div class="label">花溪飞碗牛肉粉</div>
+                </div>
+                <div class="map-pin" style="background: #9b59b6; top: 80%; left: 20%;">
+                    <span>🥩</span>
+                    <div class="label">花溪闵记牛肉粉</div>
+                </div>
+                <div class="map-pin" style="background: #9b59b6; top: 82%; left: 35%;">
+                    <span>🥩</span>
+                    <div class="label">牛肉粉一条街</div>
+                </div>
+
+                <!-- 特色小吃 - 青色 -->
+                <div class="map-pin" style="background: #1abc9c; top: 52%; left: 60%;">
+                    <span>🥟</span>
+                    <div class="label">但家香酥鸭</div>
+                </div>
+                <div class="map-pin" style="background: #1abc9c; top: 45%; left: 55%;">
+                    <span>🥟</span>
+                    <div class="label">恋爱豆腐果</div>
+                </div>
+                <div class="map-pin" style="background: #1abc9c; top: 25%; left: 45%;">
+                    <span>🥟</span>
+                    <div class="label">雷家豆腐圆子</div>
+                </div>
+                <div class="map-pin" style="background: #1abc9c; top: 30%; left: 38%;">
+                    <span>🥟</span>
+                    <div class="label">徐记碗耳糕</div>
+                </div>
+                <div class="map-pin" style="background: #1abc9c; top: 42%; left: 48%;">
+                    <span>🥟</span>
+                    <div class="label">二七路小吃街</div>
+                </div>
+
+                <!-- 烧烤烙锅 - 橙色 -->
+                <div class="map-pin" style="background: #e67e22; top: 58%; left: 62%;">
+                    <span>🔥</span>
+                    <div class="label">青云路夜市</div>
+                </div>
+                <div class="map-pin" style="background: #e67e22; top: 22%; left: 32%;">
+                    <span>🔥</span>
+                    <div class="label">六盘水烙锅</div>
+                </div>
+                <div class="map-pin" style="background: #e67e22; top: 28%; left: 55%;">
+                    <span>🔥</span>
+                    <div class="label">兄弟烤鸡</div>
+                </div>
+
+                <!-- 其他美食 - 深灰 -->
+                <div class="map-pin" style="background: #34495e; top: 30%; left: 52%;">
+                    <span>🍲</span>
+                    <div class="label">贵厨酸汤牛肉</div>
+                </div>
+                <div class="map-pin" style="background: #34495e; top: 45%; left: 35%;">
+                    <span>🍲</span>
+                    <div class="label">黔味坊</div>
+                </div>
+                <div class="map-pin" style="background: #34495e; top: 52%; left: 65%;">
+                    <span>🍲</span>
+                    <div class="label">乌江豆腐鱼</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="food-list-section">
+            <h2 class="section-title">🍽️ 美食店铺详解</h2>
+
+            <!-- 酸汤鱼 -->
+            <div class="food-category">
+                <div class="category-header">
+                    <div class="category-icon" style="background: #e74c3c;">🐟</div>
+                    <h3 class="category-title">酸汤鱼</h3>
+                </div>
+                <div class="food-grid">
+                    <div class="food-card">
+                        <div class="food-card-header">
+                            <div class="food-name">老凯里酸汤鱼</div>
+                            <div class="food-price">¥80-100/人</div>
+                        </div>
+                        <div class="food-address">📍 南明区青云路95号</div>
+                        <div class="food-dishes"><strong>推荐：</strong>酸汤鱼、酸汤牛肉、苗家米豆腐</div>
+                        <div class="food-desc">贵阳最知名的酸汤鱼连锁品牌，采用黔东南野生番茄发酵酸汤，鱼肉鲜嫩，汤底酸辣开胃，是外地游客必打卡的贵阳美食地标。</div>
+                    </div>
+                    <div class="food-card">
+                        <div class="food-card-header">
+                            <div class="food-name">亮欢寨酸汤鱼</div>
+                            <div class="food-price">¥70-90/人</div>
+                        </div>
+                        <div class="food-address">📍 云岩区延安中路48号</div>
+                        <div class="food-dishes"><strong>推荐：</strong>酸汤鱼、苗家酸汤鸡、野菜拼盘</div>
+                        <div class="food-desc">拥有20多年历史的老字号酸汤鱼店，酸汤由苗族师傅传统工艺发酵，味道醇厚，店内装修充满苗族风情。</div>
+                    </div>
+                    <div class="food-card">
+                        <div class="food-card-header">
+                            <div class="food-name">苗岭酸汤鱼</div>
+                            <div class="food-price">¥60-80/人</div>
+                        </div>
+                        <div class="food-address">📍 南明区花果园中央商务区</div>
+                        <div class="food-dishes"><strong>推荐：</strong>红酸汤鱼、白酸汤鱼、酸汤猪脚</div>
+                        <div class="food-desc">提供红白两种酸汤选择，红酸浓郁、白酸清爽，可根据个人口味选择，食材新鲜，性价比高。</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 丝娃娃 -->
+            <div class="food-category">
+                <div class="category-header">
+                    <div class="category-icon" style="background: #2ecc71;">🥬</div>
+                    <h3 class="category-title">丝娃娃</h3>
+                </div>
+                <div class="food-grid">
+                    <div class="food-card">
+                        <div class="food-card-header">
+                            <div class="food-name">丝恋红汤丝娃娃</div>
+                            <div class="food-price">¥30-40/人</div>
+                        </div>
+                        <div class="food-address">📍 南明区护国路72号</div>
+                        <div class="food-dishes"><strong>推荐：</strong>红汤丝娃娃、酸汤丝娃娃、特色蘸水</div>
+                        <div class="food-desc">贵阳丝娃娃的代表品牌，薄饼如纸，包裹十余种蔬菜丝，注入酸辣红汤，一口下去清爽与刺激并存。</div>
+                    </div>
+                    <div class="food-card">
+                        <div class="food-card-header">
+                            <div class="food-name">杨姨妈丝娃娃</div>
+                            <div class="food-price">¥25-35/人</div>
+                        </div>
+                        <div class="food-address">📍 云岩区民生路125号</div>
+                        <div class="food-dishes"><strong>推荐：</strong>传统丝娃娃、凉拌丝娃娃、豆腐圆子</div>
+                        <div class="food-desc">30年老字号，杨姨妈亲手调制的蘸水是灵魂所在，酸辣适中，蔬菜新鲜，深受本地人喜爱。</div>
+                    </div>
+                    <div class="food-card">
+                        <div class="food-card-header">
+                            <div class="food-name">丝恋·黔菜馆</div>
+                            <div class="food-price">¥40-60/人</div>
+                        </div>
+                        <div class="food-address">📍 南明区花果园购物中心</div>
+                        <div class="food-dishes"><strong>推荐：</strong>丝娃娃套餐、苗家酸汤鱼、黔味小炒</div>
+                        <div class="food-desc">将传统丝娃娃与现代餐饮结合，环境优雅，适合宴请，丝娃娃配料丰富，蘸水口味多样可选。</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 肠旺面 -->
+            <div class="food-category">
+                <div class="category-header">
+                    <div class="category-icon" style="background: #f39c12;">🍜</div>
+                    <h3 class="category-title">肠旺面</h3>
+                </div>
+                <div class="food-grid">
+                    <div class="food-card">
+                        <div class="food-card-header">
+                            <div class="food-name">南门口肠旺面</div>
+                            <div class="food-price">¥15-25/人</div>
+                        </div>
+                        <div class="food-address">📍 南明区都司路18号</div>
+                        <div class="food-dishes"><strong>推荐：</strong>肠旺面、脆哨面、卤豆腐</div>
+                        <div class="food-desc">贵阳肠旺面标杆，面条筋道，肥肠软糯，血旺嫩滑，红油辣子香而不燥，每天早晨排队的人络绎不绝。</div>
+                    </div>
+                    <div class="food-card">
+                        <div class="food-card-header">
+                            <div class="food-name">蒋家肠旺面</div>
+                            <div class="food-price">¥18-28/人</div>
+                        </div>
+                        <div class="food-address">📍 云岩区飞山街168号</div>
+                        <div class="food-dishes"><strong>推荐：</strong>肠旺面、加肉肠旺面、卤蛋</div>
+                        <div class="food-desc">三代传承的肠旺面老店，秘制红油配方，肥肠处理得干净无异味，血旺入口即化，是贵阳人的早餐记忆。</div>
+                    </div>
+                    <div class="food-card">
+                        <div class="food-card-header">
+                            <div class="food-name">汪记肠旺面</div>
+                            <div class="food-price">¥15-20/人</div>
+                        </div>
+                        <div class="food-address">📍 南明区青云路美食街</div>
+                        <div class="food-dishes"><strong>推荐：</strong>肠旺面、肠旺粉、凉拌折耳根</div>
+                        <div class="food-desc">青云路美食街的明星店铺，肠旺面分量足，汤底浓郁，辣度可选，适合不同口味的食客。</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 花溪牛肉粉 -->
+            <div class="food-category">
+                <div class="category-header">
+                    <div class="category-icon" style="background: #9b59b6;">🥩</div>
+                    <h3 class="category-title">花溪牛肉粉</h3>
+                </div>
+                <div class="food-grid">
+                    <div class="food-card">
+                        <div class="food-card-header">
+                            <div class="food-name">花溪王记牛肉粉</div>
+                            <div class="food-price">¥20-30/人</div>
+                        </div>
+                        <div class="food-address">📍 花溪区花溪公园南路45号</div>
+                        <div class="food-dishes"><strong>推荐：</strong>牛肉粉、牛杂粉、原汤牛肉粉</div>
+                        <div class="food-desc">花溪牛肉粉的正宗代表，牛肉炖得软烂入味，汤底用牛骨熬制数小时，米粉爽滑，配以酸菜和糊辣椒，鲜香四溢。</div>
+                    </div>
+                    <div class="food-card">
+                        <div class="food-card-header">
+                            <div class="food-name">花溪飞碗牛肉粉</div>
+                            <div class="food-price">¥18-25/人</div>
+                        </div>
+                        <div class="food-address">📍 花溪区花溪大道中段</div>
+                        <div class="food-dishes"><strong>推荐：</strong>牛肉粉、牛杂粉、牛肉炒饭</div>
+                        <div class="food-desc">花溪本地人常去的牛肉粉店，牛肉分量足，汤头鲜美，糊辣椒是点睛之笔，价格实惠。</div>
+                    </div>
+                    <div class="food-card">
+                        <div class="food-card-header">
+                            <div class="food-name">花溪闵记牛肉粉</div>
+                            <div class="food-price">¥22-32/人</div>
+                        </div>
+                        <div class="food-address">📍 花溪区花溪十字街</div>
+                        <div class="food-dishes"><strong>推荐：</strong>原汤牛肉粉、红烧牛肉粉、牛杂汤</div>
+                        <div class="food-desc">花溪牛肉粉老字号，汤底醇厚不腻，牛肉选用当地黄牛肉，肉质紧实有嚼劲，是花溪的味道名片。</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 特色小吃 -->
+            <div class="food-category">
+                <div class="category-header">
+                    <div class="category-icon" style="background: #1abc9c;">🥟</div>
+                    <h3 class="category-title">特色小吃</h3>
+                </div>
+                <div class="food-grid">
+                    <div class="food-card">
+                        <div class="food-card-header">
+                            <div class="food-name">但家香酥鸭</div>
+                            <div class="food-price">¥35-50/人</div>
+                        </div>
+                        <div class="food-address">📍 南明区青云路美食街88号</div>
+                        <div class="food-dishes"><strong>推荐：</strong>香酥鸭、烤鸭、卤鸭翅</div>
+                        <div class="food-desc">贵阳特色小吃，鸭子外酥里嫩，撒上特制香料粉，香气扑鼻，是贵阳人夜宵的热门选择。</div>
+                    </div>
+                    <div class="food-card">
+                        <div class="food-card-header">
+                            <div class="food-name">王记恋爱豆腐果</div>
+                            <div class="food-price">¥10-15/人</div>
+                        </div>
+                        <div class="food-address">📍 南明区二七路小吃街</div>
+                        <div class="food-dishes"><strong>推荐：</strong>恋爱豆腐果、烤豆腐、豆腐丸子</div>
+                        <div class="food-desc">贵阳传统小吃，豆腐外焦里嫩，中间夹入折耳根、辣椒面等调料，口感丰富，是贵阳人的童年记忆。</div>
+                    </div>
+                    <div class="food-card">
+                        <div class="food-card-header">
+                            <div class="food-name">雷家豆腐圆子</div>
+                            <div class="food-price">¥8-12/人</div>
+                        </div>
+                        <div class="food-address">📍 云岩区民生路小吃街</div>
+                        <div class="food-dishes"><strong>推荐：</strong>豆腐圆子、豆腐脑、豆浆</div>
+                        <div class="food-desc">豆腐圆子金黄酥脆，内里软嫩，蘸上特制蘸水，外酥里嫩，是贵阳街头最受欢迎的小吃之一。</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 烧烤烙锅 -->
+            <div class="food-category">
+                <div class="category-header">
+                    <div class="category-icon" style="background: #e67e22;">🔥</div>
+                    <h3 class="category-title">烧烤烙锅</h3>
+                </div>
+                <div class="food-grid">
+                    <div class="food-card">
+                        <div class="food-card-header">
+                            <div class="food-name">青云路夜市</div>
+                            <div class="food-price">¥30-50/人</div>
+                        </div>
+                        <div class="food-address">📍 南明区青云路</div>
+                        <div class="food-dishes"><strong>推荐：</strong>烧烤、烙锅、炒粉、烤鱼</div>
+                        <div class="food-desc">贵阳夜生活的地标，每到夜晚灯火通明，各种烧烤、烙锅摊位林立，烟火气十足，是体验贵阳夜文化的必去之地。</div>
+                    </div>
+                    <div class="food-card">
+                        <div class="food-card-header">
+                            <div class="food-name">六盘水烙锅</div>
+                            <div class="food-price">¥25-40/人</div>
+                        </div>
+                        <div class="food-address">📍 云岩区盐务街56号</div>
+                        <div class="food-dishes"><strong>推荐：</strong>烙锅、烤豆腐、烤土豆、烤韭菜</div>
+                        <div class="food-desc">源自六盘水的特色吃法，用特制烙锅烤制各种食材，外焦里嫩，蘸上辣椒面，是贵阳人夜宵的最爱。</div>
+                    </div>
+                    <div class="food-card">
+                        <div class="food-card-header">
+                            <div class="food-name">兄弟烤鸡</div>
+                            <div class="food-price">¥40-60/人</div>
+                        </div>
+                        <div class="food-address">📍 云岩区大营路88号</div>
+                        <div class="food-dishes"><strong>推荐：</strong>烤鸡、烤鸡皮、烤鸡杂</div>
+                        <div class="food-desc">贵阳特色烤鸡，整只鸡腌制后炭火烤制，皮脆肉嫩，香气四溢，配上糊辣椒面，是贵阳人的聚餐首选。</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>© 2026 贵阳美食地图 | 数据来源：本地美食推荐 | 更新于 2026年4月</p>
+            <p>人均消费价格仅供参考，实际消费可能有所变动 | 建议提前致电商家确认营业时间</p>
+        </div>
+    </div>
+</body>
+</html>
